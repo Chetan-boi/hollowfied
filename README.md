@@ -40,3 +40,15 @@ Player stats, enemy stats and the difficulty curve are in [config.toml](config.t
 | `src/fx.rs`     | Screen shake, particles, damage numbers, camera |
 | `src/ui.rs`     | HUD and menus |
 | `src/dev.rs`    | Dev tooling: autoplay bot, god mode, screenshots (env vars, see the file header) |
+
+## AI usage
+
+- **Code:** written by AI, orchestrated by me.
+- **Sound effects:** AI-generated.
+- **Sprites:** made by me, without AI.
+
+## Disclaimer
+
+This is an unofficial, fan-made, non-commercial project. It is not affiliated with, endorsed by or
+sponsored by Tite Kubo, Shueisha, Studio Pierrot or any other producer or rights holder of the
+*Bleach* manga and anime. *Bleach* and its characters belong to their respective owners.
