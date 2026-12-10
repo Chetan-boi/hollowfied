@@ -6,6 +6,13 @@ Unofficial, non-commercial fan project.
 Descend through procedurally laid-out arenas, cut down hollows, pick one of three upgrades after
 every floor, and fight a boss every third depth. Die and the run is over.
 
+![Ichigo surrounded by a pack of hollows at depth 10](docs/swarm.png)
+
+| | |
+|---|---|
+| ![Gin Ichimaru boss intro](docs/boss-gin.png) | ![Dodging a ring of projectiles](docs/bullet-ring.png) |
+| ![Fighting hollows among dead trees](docs/combat.png) | ![Choosing an upgrade between floors](docs/upgrades.png) |
+
 ## Run
 
 ```bash
