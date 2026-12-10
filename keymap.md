@@ -1,40 +1,42 @@
-# ============================================================
-#  BLEACH: Hollowfied — Keymap Reference
-#  (read-only reference — keybindings are hardcoded in src/main.rs)
-# ============================================================
+# BLEACH: Hollowfied — Keymap
+
+Keybindings live in `input_system` in `src/player.rs`.
 
 ## Movement
-| Key(s)                  | Action              |
-|-------------------------|---------------------|
-| W / Arrow Up            | Move Up             |
-| S / Arrow Down          | Move Down           |
-| A / Arrow Left          | Move Left           |
-| D / Arrow Right         | Move Right          |
+| Key(s)                   | Action                                             |
+|--------------------------|----------------------------------------------------|
+| W A S D / Arrow keys     | Move                                               |
+| Space / Shift            | Shunpo — dash in your move direction, invulnerable |
 
 ## Combat
-| Key(s)                        | Action                                  | Reiatsu Cost    |
-|-------------------------------|-----------------------------------------|-----------------|
-| Space / J / Left Click        | Getsuga Tensho (projectile)             | 16 (0 Hollowfied) |
-| Left Shift / Right Shift      | Shunpo (Flash Step) — hold move dir    | 14              |
+| Key(s)            | Action                                                                 |
+|-------------------|------------------------------------------------------------------------|
+| Left mouse / J    | Slash. Hold to chain a 3-hit combo; the third swing hits harder, wider |
+| Right mouse / K   | Getsuga Tensho — ranged crescent, costs 30 Reiatsu                     |
+| Q / E / F         | Hollow mask, once the yellow gauge is full                             |
 
-## Forms  (transform between Ichigo's power states)
-| Key   | Form                             | HP    | Rei   | Speed   | Notes                    |
-|-------|----------------------------------|-------|-------|---------|--------------------------|
-| 1     | Shikai (Normal / Zangetsu)       | 100   | 100   | 175     | Balanced                 |
-| 2     | Bankai (Tensa Zangetsu)          | 150   | 120   | 218     | Default start form       |
-| 3     | Hollowfied (Vaizard / Vasto)     | 200   | 80    | 236     | Free Getsuga, tankiest   |
-| Tab   | Cycle forms (Normal→Bankai→Hollow) | —   | —     | —       | Same as pressing 1/2/3   |
+Mouse attacks aim at the cursor. Keyboard attacks (J / K) auto-aim at the nearest enemy, so the
+game is fully playable on keyboard alone.
 
-## Debug / Dev
-| Key | Action                    |
-|-----|---------------------------|
-| H   | Take 15 damage (test)     |
-| R   | Heal 25 HP (test)         |
+## Menus
+| Key(s)            | Action                                   |
+|-------------------|------------------------------------------|
+| Enter             | Start / retry / continue                 |
+| 1 / 2 / 3 or click| Pick an upgrade                          |
+| R                 | Reroll upgrades (costs souls) / restart from the pause, death and victory screens |
+| H                 | On the upgrade screen: spend souls to restore 35% HP |
+| Esc / P           | Pause                                    |
+
+## How a run works
+- Each **depth** is a walled arena with a random layout. Clear every wave and a Garganta opens.
+- Step through it and choose **one of three upgrades**. Then go deeper.
+- Every **third depth is a boss**: Tosen, Gin, Grimmjow, Ulquiorra, Aizen. Beating Tosen unlocks
+  **Bankai** for the rest of the run. Beating Aizen on depth 15 wins; you can keep going endlessly.
+- **Death ends the run.** Only your deepest depth is remembered.
 
 ## Tips
-- **Shunpo** only triggers when you're holding a movement key + press Shift.
-- **Hollowfied** form costs 0 Reiatsu for Getsuga — spam freely but you have less Rei for Shunpo.
-- **Invincibility frames**: 0.8 s after taking a hit — use Shunpo to escape during that window.
-- **Grimmjow charges** at you — sidestep with Shunpo.
-- **Ulquiorra teleports** rather than chasing — don't get cornered.
-
+- Slashes are free and **refill Reiatsu**; spend it on Getsuga for anything you don't want to stand next to.
+- Enemies flash and draw a red line before they lunge. Shunpo sideways, then punish while they recover.
+- Pillars and quartz trees block shots, yours and theirs.
+- Putting on the mask blasts nearby enemies back and erases bullets around you. It is also a panic button.
+- Souls buy rerolls and heals between floors, so spend them.

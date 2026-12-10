@@ -1,138 +1,86 @@
 # ============================================================
 #  BLEACH: Hollowfied — Game Config
 #  Edit freely. Restart the game to apply changes.
+#  Anything you delete falls back to the built-in default.
 # ============================================================
 
-# ------------------------------------------------------------
-# WORLD
-# ------------------------------------------------------------
-[world]
-tile_size     = 32.0   # px per tile
-chunk_tiles   = 8      # tiles per chunk side (chunk = chunk_tiles * tile_size px)
-load_radius   = 2      # chunks loaded around player in each direction
-unload_dist   = 3.6    # chunk-distance at which chunks are unloaded
+[game]
+zoom        = 1.5   # camera zoom (1.0 = one sprite pixel per screen pixel)
+boss_every  = 3     # a boss guards every Nth depth
+final_depth = 15    # beating this depth's boss wins the run (endless continues after)
 
 # ------------------------------------------------------------
-# PLAYER — base stats (Bankai is the default start form)
+# PLAYER — base stats before upgrades
 # ------------------------------------------------------------
 [player]
-base_speed          = 175.0   # px/s (Normal form multiplier = 1.0)
-bankai_speed_mult   = 1.25    # Bankai speed multiplier
-hollow_speed_mult   = 1.35    # Hollowfied speed multiplier
+max_hp      = 100.0
+max_rei     = 100.0
+rei_regen   = 4.0     # Reiatsu per second
+rei_per_hit = 5.0     # Reiatsu gained per enemy hit by a slash
+speed       = 150.0   # px/s
 
-hp_normal           = 100.0
-hp_bankai           = 150.0
-hp_hollow           = 200.0
+# Slash (LMB / J) — free, builds Reiatsu, every third swing is a finisher
+slash_damage   = 14.0
+slash_cooldown = 0.30
+slash_range    = 60.0
+slash_arc_deg  = 130.0
 
-rei_normal          = 100.0
-rei_bankai          = 120.0
-rei_hollow          = 80.0
+# Getsuga Tensho (RMB / K) — ranged, costs Reiatsu
+getsuga_damage   = 30.0
+getsuga_cost     = 30.0
+getsuga_cooldown = 0.35
+getsuga_speed    = 520.0
+getsuga_lifetime = 0.7
 
-rei_regen_rate      = 18.0    # Reiatsu regenerated per second
+# Shunpo (Space / Shift) — invulnerable dash
+dash_speed    = 620.0
+dash_duration = 0.16
+dash_cooldown = 0.75
+hit_iframes   = 0.7   # invulnerability after taking a hit
 
-# Shunpo (Flash Step)
-shunpo_speed        = 520.0
-shunpo_duration     = 0.14    # seconds of burst
-shunpo_cooldown     = 0.65
-shunpo_rei_cost     = 14.0
+# Bankai — unlocked permanently for the run by beating the first boss
+bankai_damage_mult = 1.3
+bankai_speed_mult  = 1.15
 
-# Getsuga Tensho
-attack_duration     = 0.32
-getsuga_speed       = 440.0
-getsuga_lifetime    = 0.52    # seconds before projectile despawns
-getsuga_rei_cost    = 16.0    # 0 in Hollowfied form (hardcoded)
-getsuga_dmg_normal  = 20.0
-getsuga_dmg_bankai  = 35.0
-getsuga_dmg_hollow  = 45.0
-
-# ------------------------------------------------------------
-# MENOS GRANDE
-# ------------------------------------------------------------
-[menos]
-health          = 120.0
-wander_speed    = 45.0
-chase_speed     = 80.0
-detect_radius   = 280.0   # px — wander → alert
-chase_radius    = 400.0   # px — keep chasing until this far
-attack_radius   = 300.0   # px — fires Cero when within this range
-cero_cooldown   = 3.5     # seconds between Ceros
-cero_damage     = 18.0
-
-spawn_chunk_pct = 0      # % of chunks that spawn Menos (0-100)
-min_per_chunk   = 0
-max_per_chunk   = 0       # actual count = min + rand % (max-min+1)
+# Hollow mask (Q) — fill the gauge by dealing damage, then unleash it
+mask_duration        = 8.0
+mask_damage_mult     = 1.6
+mask_speed_mult      = 1.2
+mask_gain_per_hit    = 1.0    # gauge (0-100) per slash hit; Getsuga hits x1.5, kills x2.5
 
 # ------------------------------------------------------------
-# GRIMMJOW
+# DIFFICULTY CURVE
 # ------------------------------------------------------------
-[grimmjow]
-health                  = 350.0
-speed                   = 120.0
-pantera_speed           = 180.0   # speed after Pantera trigger (<50% HP)
-pantera_hp_threshold    = 0.5     # fraction of max HP that triggers Pantera
-cero_cooldown           = 2.0
-cero_damage             = 22.0
-charge_cooldown         = 4.0
-charge_speed            = 400.0
-charge_duration         = 0.3     # seconds of charge dash
-charge_damage           = 25.0
-
-spawn_chunk_pct_x1000   = 30      # out of 1000 (= 3%)
+[scaling]
+hp_per_depth              = 0.15   # regular enemies: +15% HP per depth
+damage_per_depth          = 0.05   # everything: +5% damage per depth
+endless_boss_hp_per_depth = 0.12   # bosses past final_depth
+wave_budget_base          = 4.0    # enemy "points" per wave = base + per_depth * depth
+wave_budget_per_depth     = 1.3
 
 # ------------------------------------------------------------
-# ULQUIORRA
+# ENEMIES — hp / speed (px/s) / damage per hit
 # ------------------------------------------------------------
-[ulquiorra]
-health              = 400.0
-speed               = 90.0
-cero_cooldown       = 2.5
-cero_damage         = 25.0
-teleport_cooldown   = 2.0   # seconds between teleport hops
-teleport_distance   = 150.0 # px from player to land at
+[enemy]
+hound       = { hp = 38.0,   speed = 105.0, damage = 10.0 }   # lunging pack hollow
+alpha       = { hp = 110.0,  speed = 115.0, damage = 14.0 }   # big hound, lunges twice
+bomber      = { hp = 22.0,   speed = 150.0, damage = 18.0 }   # runs in and detonates
+menos       = { hp = 120.0,  speed = 40.0,  damage = 14.0 }   # slow giant, fires Cero
+elite_menos = { hp = 220.0,  speed = 45.0,  damage = 14.0 }   # spreads and rings
 
-spawn_chunk_pct_x1000 = 10  # out of 1000 (= 1%)
-
-# ------------------------------------------------------------
-# TOSEN
-# ------------------------------------------------------------
-[tosen]
-speed                 = 60.0
-spawn_chunk_pct_x1000 = 20   # out of 1000 (= 2%)
+# Bosses, in the order they appear
+tosen     = { hp = 1400.0, speed = 95.0,  damage = 14.0 }
+gin       = { hp = 2400.0, speed = 110.0, damage = 16.0 }
+grimmjow  = { hp = 3800.0, speed = 130.0, damage = 18.0 }
+ulquiorra = { hp = 5500.0, speed = 70.0,  damage = 20.0 }
+aizen     = { hp = 8000.0, speed = 55.0,  damage = 22.0 }
 
 # ------------------------------------------------------------
-# CERO (enemy projectile shared stats)
+# FEEL
 # ------------------------------------------------------------
-[cero]
-speed    = 320.0
-lifetime = 0.9   # seconds
-
-# ------------------------------------------------------------
-# COMBAT FEEL
-# ------------------------------------------------------------
-[combat]
-invincibility_secs  = 0.8     # player iframes after getting hit
-
-# Screen Shake (trauma system)
-player_hit_trauma   = 0.4
-getsuga_fire_trauma = 0.1
-shunpo_trauma       = 0.05
-shake_max_offset_px = 12.0
-shake_max_rot_rad   = 0.04
-shake_decay_rate    = 1.2     # trauma lost per second
-
-# ------------------------------------------------------------
-# NEL COMPANION
-# ------------------------------------------------------------
-[nel]
-offset_x        = -48.0
-offset_y        = -32.0
-bounce_amplitude = 4.0    # px of vertical oscillation
-bounce_freq      = 4.0    # oscillations per second
-
-# ------------------------------------------------------------
-# DEATH & RESPAWN
-# ------------------------------------------------------------
-[death]
-fade_duration    = 1.5   # seconds to fade to black on death
-respawn_duration = 0.5   # seconds to fade back in after respawn
-
+[feel]
+shake_max_offset_px = 9.0
+shake_max_rot_rad   = 0.02
+shake_decay_rate    = 1.6
+hitstop             = true   # brief freeze-frames on hits
+volume              = 0.6    # master sound volume (0 mutes)
